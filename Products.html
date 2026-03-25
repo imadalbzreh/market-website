@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Iphone Market - Browse our wide range of iPhones, iPads, Macs, and accessories.">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Products - Iphone Market</title>
+    <link rel="icon" href="img/core-img/favicon.ico">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+
+
+    <style>
+        body {
+            cursor: none;
+            padding-bottom: 320px;
+        }
+
+        .custom-cursor-outline {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #007bff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, border-color 0.2s ease-out;
+        }
+
+        .custom-cursor-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #007bff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s ease-out, background-color 0.2s ease-out;
+        }
+
+        .main-navigation {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-navigation li {
+            margin-left: 30px;
+        }
+
+        .main-navigation a {
+            text-decoration: none;
+            color: #0056b3;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .main-navigation a:hover {
+            color: #007bff;
+        }
+
+         #preloader {
+            background-color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sonar-load {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(0, 0, 0, 0.1);
+            border-top: 8px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content h2,
+        .hero-content p {
+            color: #ffffff;
+        }
+        .hero-content .line {
+            background-color: #ffffff;
+            height: 3px;
+            width: 70px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .hero-content .sonar-btn.white-btn {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        #searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 250px;
+            outline: none;
+            margin-right: 5px;
+        }
+
+        #searchInput:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        #searchButton {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 320px;
+            max-height: 350px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .cart h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .cart-items {
+            list-style: none;
+            padding: 0;
+            margin:0;
+        }
+
+        .cart-items li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .cart-items li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+
+        .cart-items li img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .cart-items li .cart-item-details {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            min-width: 0;
+        }
+        .cart-items li .cart-item-details .item-name{
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+        .cart-items li .cart-item-details .item-price-qty{
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+
+        .cart-items li button.remove-item-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+        .cart-items li button.remove-item-btn:hover {
+            background-color: #c0392b;
+        }
+
+
+        .cart-total {
+            margin-top: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        .cart-total .total-label {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .cart-total .total-price-value {
+            font-size: 1.2rem;
+            color: #007bff;
+        }
+
+        .product-price {
+            position: absolute;
+            bottom: 60px;
+            left: 15px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .add-to-cart {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: #007bff;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart:hover {
+            background-color: #0056b3;
+        }
+
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            padding: 12px 16px;
+            z-index: 1;
+            right: 0;
+            border-radius: 5px;
+        }
+        .dropdown-content a {
+            color: black;
+            padding: 8px 0;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+        }
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: #007bff;
+        }
+
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-btn {
+            background-color: #6c757d;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .dropdown-btn:hover {
+            background-color: #5a6268;
+        }
+
+
+        .menu-content-area {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-grow: 1;
+        }
+
+        .cart-button {
+            background-color: #28a745;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+         .cart-button:hover {
+            background-color: #218838;
+        }
+
+        .cart-count {
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+
+        .single_gallery_item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .single_gallery_item img,
+        .gallery-img img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+         .single_gallery_item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-content {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(0,0,0,0.5);
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: white;
+        }
+        .gallery-content h4 {
+            font-size: 1.1rem;
+            margin:0;
+            color: white;
+        }
+        .gallery-content p {
+            font-size: 0.8rem;
+            margin: 3px 0 0 0;
+            color: #eee;
+        }
+
+
+        .payment-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+
+        .payment-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 25px;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .payment-modal-content h4 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        #orderSummary {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #orderSummary h5 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #333;
+            text-align: left;
+        }
+
+        #orderSummary ul {
+            list-style: none;
+            padding-left: 0;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        #orderSummary ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        #orderSummary ul li:last-child {
+            border-bottom: none;
+             margin-bottom: 0;
+        }
+
+        #orderSummary ul li .product-image-preview {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        #orderSummary ul li .product-details {
+            flex-grow: 1;
+        }
+
+        #orderSummary ul li .product-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        #orderSummary ul li .price-quantity {
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        #orderSummary .total-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 15px;
+            color: #007bff;
+        }
+
+
+        .payment-modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-modal-content label {
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .payment-modal-content input[type="text"],
+        .payment-modal-content select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .payment-modal-content input[type="text"]:focus,
+        .payment-modal-content select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+        }
+
+
+        .payment-modal-content .pay-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .payment-modal-content .pay-button:hover {
+            background-color: #218838;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .checkout-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .checkout-button:hover {
+            background-color: #0056b3;
+        }
+        .sonar-portfolio-menu .btn {
+            margin: 5px;
+        }
+        .copywrite-text {
+            text-align: center;
+            padding: 20px 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        .copywrite-text a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .copywrite-text a:hover {
+            text-decoration: underline;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <div class="custom-cursor-outline"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div id="preloader">
+        <div class="preload-content">
+            <div id="sonar-load"></div>
+        </div>
+    </div>
+
+    <header class="header-area">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="menu-area d-flex justify-content-between align-items-center">
+                        <div class="logo-area">
+                            <a href="index.html">Iphone Market</a>
+                        </div>
+
+                        <div class="menu-content-area d-flex align-items-center">
+                             <nav>
+                                <ul class="main-navigation">
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="services.html">Services</a></li>
+                                    <li><a href="Products.html">Products</a></li>
+                                </ul>
+                            </nav>
+                            <div class="search-container ml-3">
+                                <input type="text" id="searchInput" placeholder="Search products...">
+                                <button id="searchButton"><i class="fa fa-search"></i></button>
+                            </div>
+                            <button class="cart-button">
+                                <i class="fa fa-shopping-cart"></i> <span class="cart-count">0 items - $0.00</span>
+                            </button>
+
+                            <div class="dropdown">
+                                <button class="dropdown-btn"><i class="fa fa-user"></i> Account</button>
+                                <div class="dropdown-content">
+                                    <a href="signup.html">Sign Up</a>
+                                    <a href="login.html">Login</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-area d-flex align-items-center">
+        <div class="hero-thumbnail equalize bg-img" style="background-image: url(img/bg-img/portfolio.jpg);"></div>
+        <div class="hero-content equalize text-center text-md-left">
+            <div class="container-fluid h-100">
+                <div class="row h-100 align-items-center justify-content-center">
+                    <div class="col-12 col-md-8">
+                        <div class="line"></div>
+                        <h2 class="wow fadeInDown" data-wow-delay="0.3s">Explore Our Premium Collection</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.5s">Discover the latest iPhones, Macs, iPads, and a wide range of accessories to enhance your Apple experience. Quality and innovation at your fingertips.</p>
+                        <a href="#projects" class="btn sonar-btn white-btn wow fadeInUp" data-wow-delay="0.7s">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sonar-portfolio-menu">
+            <div class="text-center portfolio-menu">
+                <button class="btn active" data-filter="*">All</button>
+                <button class="btn" data-filter=".MAC">MAC</button>
+                <button class="btn" data-filter=".ipad">iPad</button>
+                <button class="btn" data-filter=".iPhone">iPhone</button>
+                <button class="btn" data-filter=".Accessories">Accessories</button>
+            </div>
+        </div>
+    </div>
+    <section class="sonar-projects-area section-padding-100-0" id="projects">
+        <div class="container-fluid">
+            <div class="row sonar-portfolio">
+
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="999" data-name="MacBook Air 13-inch" data-image="img/portfolio-img/1.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/1.jpg"><img src="img/portfolio-img/1.jpg" alt="MacBook Air 13-inch"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>MacBook Air 13-inch</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$999</div>
+                    <button class="add-to-cart" data-price="999" data-name="MacBook Air 13-inch"
+                        data-image="img/portfolio-img/1.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="6999" data-name="Mac Pro" data-image="img/portfolio-img/19.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/19.jpg"><img src="img/portfolio-img/19.jpg" alt="Mac Pro"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>Mac Pro</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$6999</div>
+                    <button class="add-to-cart" data-price="6999" data-name="Mac Pro"
+                        data-image="img/portfolio-img/19.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="999" data-name="MacBook Air" data-image="img/portfolio-img/22.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/22.jpg"><img src="img/portfolio-img/22.jpg" alt="MacBook Air"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>MacBook Air</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$999</div>
+                    <button class="add-to-cart" data-price="999" data-name="MacBook Air"
+                        data-image="img/portfolio-img/22.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="599" data-name="Mac Mini" data-image="img/portfolio-img/20.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/20.jpg"><img src="img/portfolio-img/20.jpg" alt="Mac Mini"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>Mac Mini</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$599</div>
+                    <button class="add-to-cart" data-price="599" data-name="Mac Mini"
+                        data-image="img/portfolio-img/20.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="1299" data-name="MacBook Pro 14-inch" data-image="img/portfolio-img/13.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/13.jpg"><img src="img/portfolio-img/13.jpg" alt="MacBook Pro 14-inch"
+                             loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>MacBook Pro 14-inch</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$1299</div>
+                    <button class="add-to-cart" data-price="1299" data-name="MacBook Pro 14-inch"
+                        data-image="img/portfolio-img/13.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="4999" data-name="Pro Display XDR" data-image="img/portfolio-img/23.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/23.jpg"><img src="img/portfolio-img/23.jpg" alt="Pro Display XDR"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>Pro Display XDR</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$4999</div>
+                    <button class="add-to-cart" data-price="4999" data-name="Pro Display XDR"
+                        data-image="img/portfolio-img/23.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="1299" data-name="iMac" data-image="img/portfolio-img/14.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/14.jpg"><img src="img/portfolio-img/14.jpg" alt="iMac"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iMac</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$1299</div>
+                    <button class="add-to-cart" data-price="1299" data-name="iMac"
+                        data-image="img/portfolio-img/14.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                    data-price="799" data-name="iPad Pro 11-inch" data-image="img/portfolio-img/2.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/2.jpg"><img src="img/portfolio-img/2.jpg" alt="iPad Pro 11-inch"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPad Pro 11-inch</h4>
+                        <p>ipad</p>
+                    </div>
+                    <div class="product-price">$799</div>
+                    <button class="add-to-cart" data-price="799" data-name="iPad Pro 11-inch"
+                        data-image="img/portfolio-img/2.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item MAC wow fadeInUp" data-wow-delay="300ms"
+                    data-price="1599" data-name="Studio Display" data-image="img/portfolio-img/3.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/3.jpg"><img src="img/portfolio-img/3.jpg" alt="Studio Display"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>Studio Display</h4>
+                        <p>MAC</p>
+                    </div>
+                    <div class="product-price">$1599</div>
+                    <button class="add-to-cart" data-price="1599" data-name="Studio Display"
+                        data-image="img/portfolio-img/3.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="500ms"
+                    data-price="1299" data-name="iPad Pro 12.9-inch (M2)" data-image="img/portfolio-img/37.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/37.jpg"><img src="img/portfolio-img/37.jpg" alt="iPad Pro 12.9-inch (M2)"
+                                loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPad Pro 12.9-inch (M2)</h4>
+                        <p>ipad</p>
+                    </div>
+                    <div class="product-price">$1299</div>
+                    <button class="add-to-cart" data-price="1299" data-name="iPad Pro 12.9-inch (M2)"
+                        data-image="img/portfolio-img/37.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                    data-price="1099" data-name="iPad Pro 12.9-inch" data-image="img/portfolio-img/33.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/33.jpg"><img src="img/portfolio-img/33.jpg" alt="iPad Pro 12.9-inch"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPad Pro 12.9-inch</h4>
+                        <p>ipad</p>
+                    </div>
+                    <div class="product-price">$1099</div>
+                    <button class="add-to-cart" data-price="1099" data-name="iPad Pro 12.9-inch"
+                        data-image="img/portfolio-img/33.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                    data-price="599" data-name="iPad Air 11-inch" data-image="img/portfolio-img/4.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/4.jpg"><img src="img/portfolio-img/4.jpg" alt="iPad Air 11-inch"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPad Air 11-inch</h4>
+                        <p>ipad</p>
+                    </div>
+                    <div class="product-price">$599</div>
+                    <button class="add-to-cart" data-price="599" data-name="iPad Air 11-inch"
+                        data-image="img/portfolio-img/4.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                    data-wow-delay="300ms" data-price="1199" data-name="iPhone 16 Pro Max"
+                    data-image="img/portfolio-img/21.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/21.jpg"><img src="img/portfolio-img/21.jpg" alt="iPhone 16 Pro Max"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPhone 16 Pro Max</h4>
+                        <p>iPhone</p>
+                    </div>
+                    <div class="product-price">$1199</div>
+                    <button class="add-to-cart" data-price="1199" data-name="iPhone 16 Pro Max"
+                        data-image="img/portfolio-img/21.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                    data-wow-delay="300ms" data-price="1099" data-name="iPhone 16 Pro"
+                    data-image="img/portfolio-img/5.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/5.jpg"><img src="img/portfolio-img/5.jpg" alt="iPhone 16 Pro"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPhone 16 Pro</h4>
+                        <p>iPhone</p>
+                    </div>
+                    <div class="product-price">$1099</div>
+                    <button class="add-to-cart" data-price="1099" data-name="iPhone 16 Pro"
+                        data-image="img/portfolio-img/5.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                    data-price="329" data-name="iPad (10th gen)" data-image="img/portfolio-img/6.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/6.jpg"><img src="img/portfolio-img/6.jpg" alt="iPad (10th gen)"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPad (10th gen)</h4>
+                        <p>ipad </p>
+                    </div>
+                    <div class="product-price">$329</div>
+                    <button class="add-to-cart" data-price="329" data-name="iPad (10th gen)"
+                        data-image="img/portfolio-img/6.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                    data-wow-delay="300ms" data-price="799" data-name="iPhone 16"
+                    data-image="img/portfolio-img/7.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/7.jpg"><img src="img/portfolio-img/7.jpg" alt="iPhone 16"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>iPhone 16</h4>
+                        <p>iPhone </p>
+                    </div>
+                    <div class="product-price">$799</div>
+                    <button class="add-to-cart" data-price="799" data-name="iPhone 16"
+                        data-image="img/portfolio-img/7.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                data-wow-delay="300ms" data-price="699" data-name="iPhone 16 SE"
+                data-image="img/portfolio-img/9.jpg">
+                <a class="gallery-img" href="img/portfolio-img/9.jpg"><img src="img/portfolio-img/9.jpg" alt="iPhone 16 SE"></a>
+                <div class="gallery-content">
+                    <h4>iPhone 16 SE</h4>
+                    <p>iPhone</p>
+                </div>
+                <div class="product-price">$699</div>
+                <button class="add-to-cart" data-price="699" data-name="iPhone 16 SE"
+                    data-image="img/portfolio-img/9.jpg">Add to Cart</button>
+            </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                data-wow-delay="300ms" data-price="1099" data-name="iPhone 15 Pro Max"
+                data-image="img/portfolio-img/30.jpg">
+                <a class="gallery-img" href="img/portfolio-img/30.jpg"><img src="img/portfolio-img/30.jpg" alt="iPhone 15 Pro Max"
+                        loading="lazy"></a>
+                <div class="gallery-content">
+                    <h4>iPhone 15 Pro Max</h4>
+                    <p>iPhone </p>
+                </div>
+                <div class="product-price">$1099</div>
+                <button class="add-to-cart" data-price="1099" data-name="iPhone 15 Pro Max"
+                    data-image="img/portfolio-img/30.jpg">Add to Cart</button>
+            </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                data-wow-delay="300ms" data-price="999" data-name="iPhone 15 Pro"
+                data-image="img/portfolio-img/31.jpg">
+                <a class="gallery-img" href="img/portfolio-img/31.jpg"><img src="img/portfolio-img/31.jpg" alt="iPhone 15 Pro"
+                        loading="lazy"></a>
+                <div class="gallery-content">
+                    <h4>iPhone 15 Pro</h4>
+                    <p>iPhone</p>
+                </div>
+                <div class="product-price">$999</div>
+                <button class="add-to-cart" data-price="999" data-name="iPhone 15 Pro"
+                    data-image="img/portfolio-img/31.jpg">Add to Cart</button>
+            </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="799" data-name="Apple Watch Ultra 2"
+                    data-image="img/portfolio-img/8.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/8.jpg"><img src="img/portfolio-img/8.jpg" alt="Apple Watch Ultra 2"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>Apple Watch Ultra 2</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$799</div>
+                    <button class="add-to-cart" data-price="799" data-name="Apple Watch Ultra 2"
+                        data-image="img/portfolio-img/8.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="399" data-name="Apple Watch Series 10"
+                    data-image="img/portfolio-img/12.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/12.jpg"><img src="img/portfolio-img/12.jpg" alt="Apple Watch Series 10"></a>
+                    <div class="gallery-content">
+                        <h4>Apple Watch Series 10</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$399</div>
+                    <button class="add-to-cart" data-price="399" data-name="Apple Watch Series 10"
+                        data-image="img/portfolio-img/12.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="129" data-name="Apple Pencil Pro"
+                    data-image="img/portfolio-img/17.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/17.jpg"><img src="img/portfolio-img/17.jpg" alt="Apple Pencil Pro"></a>
+                    <div class="gallery-content">
+                        <h4>Apple Pencil Pro</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$129</div>
+                    <button class="add-to-cart" data-price="129" data-name="Apple Pencil Pro"
+                        data-image="img/portfolio-img/17.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="49" data-name="MagSafe Case for iPhone"
+                    data-image="img/portfolio-img/35.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/35.jpg"><img src="img/portfolio-img/35.jpg" alt="MagSafe Case for iPhone"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>MagSafe Case for iPhone</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$49</div>
+                    <button class="add-to-cart" data-price="49" data-name="MagSafe Case for iPhone"
+                        data-image="img/portfolio-img/35.jpg">Add to Cart</button>
+                </div>
+                 <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="39.95" data-name="Screen Protectors"
+                    data-image="img/portfolio-img/36.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/36.jpg"><img src="img/portfolio-img/36.jpg" alt="Screen Protectors"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>Screen Protectors</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$39.95</div>
+                    <button class="add-to-cart" data-price="39.95" data-name="Screen Protectors"
+                        data-image="img/portfolio-img/36.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="179" data-name="AirPods (3rd gen)"
+                    data-image="img/portfolio-img/16.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/16.jpg"><img src="img/portfolio-img/16.jpg" alt="AirPods (3rd gen)"></a>
+                    <div class="gallery-content">
+                        <h4>AirPods (3rd gen)</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$179</div>
+                    <button class="add-to-cart" data-price="179" data-name="AirPods (3rd gen)"
+                        data-image="img/portfolio-img/16.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="3499" data-name="Apple Vision Pro"
+                    data-image="img/portfolio-img/15.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/15.jpg"><img src="img/portfolio-img/15.jpg" alt="Apple Vision Pro"></a>
+                    <div class="gallery-content">
+                        <h4>Apple Vision Pro</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$3499</div>
+                    <button class="add-to-cart" data-price="3499" data-name="Apple Vision Pro"
+                        data-image="img/portfolio-img/15.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="39" data-name="MagSafe Charger"
+                    data-image="img/portfolio-img/28.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/28.jpg"><img src="img/portfolio-img/28.jpg" alt="MagSafe Charger"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>MagSafe Charger</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$39</div>
+                    <button class="add-to-cart" data-price="39" data-name="MagSafe Charger"
+                        data-image="img/portfolio-img/28.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="99" data-name="MagSafe Battery Pack"
+                    data-image="img/portfolio-img/29.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/29.jpg"><img src="img/portfolio-img/29.jpg" alt="MagSafe Battery Pack"
+                            loading="lazy"></a>
+                    <div class="gallery-content">
+                        <h4>MagSafe Battery Pack</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$99</div>
+                    <button class="add-to-cart" data-price="99" data-name="MagSafe Battery Pack"
+                        data-image="img/portfolio-img/29.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="19" data-name="USB-C Power Adapter"
+                    data-image="img/portfolio-img/18.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/18.jpg"><img src="img/portfolio-img/18.jpg" alt="USB-C Power Adapter"></a>
+                    <div class="gallery-content">
+                        <h4>USB-C Power Adapter</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$19</div>
+                    <button class="add-to-cart" data-price="19" data-name="USB-C Power Adapter"
+                        data-image="img/portfolio-img/18.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                    data-wow-delay="300ms" data-price="29" data-name="AirTag"
+                    data-image="img/portfolio-img/26.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/26.jpg"><img src="img/portfolio-img/26.jpg" alt="AirTag"></a>
+                    <div class="gallery-content">
+                        <h4>AirTag</h4>
+                        <p>Accessories</p>
+                    </div>
+                    <div class="product-price">$29</div>
+                    <button class="add-to-cart" data-price="29" data-name="AirTag"
+                        data-image="img/portfolio-img/26.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item Accessories wow fadeInUp"
+                data-wow-delay="300ms" data-price="129" data-name="Apple TV 4K"
+                data-image="img/portfolio-img/27.jpg">
+                <a class="gallery-img" href="img/portfolio-img/27.jpg"><img src="img/portfolio-img/27.jpg" alt="Apple TV 4K"></a>
+                <div class="gallery-content">
+                    <h4>Apple TV 4K</h4>
+                    <p>Accessories</p>
+                </div>
+                <div class="product-price">$129</div>
+                <button class="add-to-cart" data-price="129" data-name="Apple TV 4K"
+                    data-image="img/portfolio-img/27.jpg">Add to Cart</button>
+            </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                    data-price="499" data-name="iPad mini" data-image="img/portfolio-img/10.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/10.jpg"><img src="img/portfolio-img/10.jpg" alt="iPad mini"></a>
+                    <div class="gallery-content">
+                        <h4>iPad mini</h4>
+                        <p>ipad</p>
+                    </div>
+                    <div class="product-price">$499</div>
+                    <button class="add-to-cart" data-price="499" data-name="iPad mini"
+                        data-image="img/portfolio-img/10.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                    data-price="299" data-name="Magic Keyboard for iPad" data-image="img/portfolio-img/24.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/24.jpg"><img src="img/portfolio-img/24.jpg" alt="Magic Keyboard for iPad"></a>
+                    <div class="gallery-content">
+                        <h4>Magic Keyboard for iPad</h4>
+                        <p>ipad</p>
+                    </div>
+                    <div class="product-price">$299</div>
+                    <button class="add-to-cart" data-price="299" data-name="Magic Keyboard for iPad"
+                        data-image="img/portfolio-img/24.jpg">Add to Cart</button>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item ipad wow fadeInUp" data-wow-delay="300ms"
+                data-price="79" data-name="Smart Folio for iPad" data-image="img/portfolio-img/25.jpg">
+                <a class="gallery-img" href="img/portfolio-img/25.jpg"><img src="img/portfolio-img/25.jpg" alt="Smart Folio for iPad"></a>
+                <div class="gallery-content">
+                    <h4>Smart Folio for iPad</h4>
+                    <p>ipad</p>
+                </div>
+                <div class="product-price">$79</div>
+                <button class="add-to-cart" data-price="79" data-name="Smart Folio for iPad"
+                    data-image="img/portfolio-img/25.jpg">Add to Cart</button>
+            </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                    data-wow-delay="300ms" data-price="699" data-name="iPhone 15"
+                    data-image="img/portfolio-img/11.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/11.jpg"><img src="img/portfolio-img/11.jpg" alt="iPhone 15"></a>
+                    <div class="gallery-content">
+                        <h4>iPhone 15</h4>
+                        <p>iPhone</p>
+                    </div>
+                    <div class="product-price">$699</div>
+                    <button class="add-to-cart" data-price="699" data-name="iPhone 15"
+                        data-image="img/portfolio-img/11.jpg">Add to Cart</button>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3 single_gallery_item iPhone wow fadeInUp"
+                    data-wow-delay="300ms" data-price="799" data-name="iPhone 15 Plus"
+                    data-image="img/portfolio-img/32.jpg">
+                    <a class="gallery-img" href="img/portfolio-img/32.jpg"><img src="img/portfolio-img/32.jpg" alt="iPhone 15 Plus"></a>
+                    <div class="gallery-content">
+                        <h4>iPhone 15 Plus</h4>
+                        <p>iPhone</p>
+                    </div>
+                    <div class="product-price">$799</div>
+                    <button class="add-to-cart" data-price="799" data-name="iPhone 15 Plus"
+                        data-image="img/portfolio-img/32.jpg">Add to Cart</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center mt-5">
+                    <a href="#" class="btn sonar-btn">Load More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="cart">
+        <h4><b>Shopping Cart</b></h4>
+        <ul class="cart-items"></ul>
+        <div class="cart-total">
+            <div class="total-label">Total:</div>
+            <div class="total-price-value">$<span class="total-price">0.00</span></div>
+        </div>
+        <button class="checkout-button">Proceed to Checkout</button>
+    </div>
+
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-modal-content">
+            <span class="close-button">×</span>
+            <h4>Payment Information</h4>
+            <div id="orderSummary">
+                <h5>Order Summary</h5>
+                <ul>
+                </ul>
+                <div class="total-amount">Total: $<span id="orderTotalValue">0.00</span></div>
+            </div>
+            <form id="paymentForm">
+                <label for="cardType">Card Type:</label>
+                <select id="cardType" name="cardType" required>
+                    <option value="" disabled selected>Select Card Type</option>
+                    <option value="visa">Visa</option>
+                    <option value="mastercard">Mastercard</option>
+                    <option value="amex">American Express</option>
+                </select>
+
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="Enter Card Number" required pattern="\d{13,16}" title="Card number must be 13-16 digits">
+
+                <label for="expiryDate">Expiry Date:</label>
+                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required pattern="(0[1-9]|1[0-2])\/\d{2}" title="Enter date in MM/YY format">
+
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" name="cvv" placeholder="CVV" required pattern="\d{3,4}" title="CVV must be 3 or 4 digits">
+
+                <button type="submit" class="pay-button">Pay Now</button>
+            </form>
+        </div>
+    </div>
+    <script src="js/jquery/jquery-2.2.4.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/active.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            new WOW().init();
+            if ($('#preloader').length) {
+                $('#preloader').fadeOut('slow', function() {
+                    $(this).remove();
+                });
+            }
+
+            const cursorOutline = $('.custom-cursor-outline');
+            const cursorDot = $('.custom-cursor-dot');
+
+            if (cursorOutline.length && cursorDot.length) {
+                $(document).on('mousemove', function(e) {
+                    cursorOutline.css({
+                        left: e.clientX,
+                        top: e.clientY,
+                        display: 'block'
+                    });
+                    cursorDot.css({
+                        left: e.clientX,
+                        top: e.clientY,
+                        display: 'block'
+                    });
+                });
+
+                $('body').on('mouseleave', function() {
+                    cursorOutline.hide();
+                    cursorDot.hide();
+                }).on('mouseenter', function() {
+                    cursorOutline.show();
+                    cursorDot.show();
+                });
+
+                $('a, button, .nav-link, .btn, .single_gallery_item, .logo-area a, .add-to-cart, .cart-button, .dropdown-btn, #searchButton, .checkout-button, .remove-item-btn, .close-button, .pay-button, .portfolio-menu .btn').on('mouseenter', function() {
+                    cursorOutline.css({
+                        'transform': 'translate(-50%, -50%) scale(1.5)',
+                        'border-color': '#ff0000'
+                    });
+                    cursorDot.css({
+                        'transform': 'translate(-50%, -50%) scale(0)',
+                        'background-color': '#ff0000'
+                    });
+                }).on('mouseleave', function() {
+                    cursorOutline.css({
+                        'transform': 'translate(-50%, -50%) scale(1)',
+                        'border-color': '#007bff'
+                    });
+                    cursorDot.css({
+                        'transform': 'translate(-50%, -50%) scale(1)',
+                        'background-color': '#007bff'
+                    });
+                });
+            }
+
+            let cart = {};
+
+            function addToCart(product) {
+                if (cart[product.name]) {
+                    cart[product.name].quantity++;
+                } else {
+                    cart[product.name] = {
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    };
+                }
+                updateCart();
+                updateCartButton();
+            }
+
+            window.removeFromCart = function(productName) {
+                if (cart[productName]) {
+                    delete cart[productName];
+                    updateCart();
+                    updateCartButton();
+                }
+            }
+
+            function updateCart() {
+                let cartItems = document.querySelector('.cart-items');
+                let cartTotalElement = document.querySelector('.cart-total .total-price');
+                cartItems.innerHTML = '';
+                let total = 0;
+
+                if (Object.keys(cart).length === 0) {
+                    cartItems.innerHTML = '<li style="text-align:center; color:#777; border-bottom:none;">Your cart is empty.</li>';
+                } else {
+                    for (let productName in cart) {
+                        let product = cart[productName];
+                        let listItem = document.createElement('li');
+                        listItem.innerHTML = `
+                            <img src="${product.image}" alt="${product.name}">
+                            <div class="cart-item-details">
+                                <div class="item-name">${product.name}</div>
+                                <div class="item-price-qty">$${product.price.toFixed(2)} x ${product.quantity}</div>
+                            </div>
+                            <button class="remove-item-btn" onclick="removeFromCart('${product.name}')"><i class="fa fa-trash"></i></button>
+                        `;
+                        cartItems.appendChild(listItem);
+                        total += product.price * product.quantity;
+                    }
+                }
+                cartTotalElement.textContent = `${total.toFixed(2)}`;
+            }
+            updateCart();
+
+            function updateCartButton() {
+                let totalItems = 0;
+                let totalPrice = 0;
+                for (let productName in cart) {
+                    totalItems += cart[productName].quantity;
+                    totalPrice += cart[productName].price * cart[productName].quantity;
+                }
+                document.querySelector('.cart-count').textContent = `${totalItems} items - $${totalPrice.toFixed(2)}`;
+            }
+             updateCartButton();
+
+
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function () {
+                    let price = parseFloat(this.dataset.price);
+
+                    if (isNaN(price)) {
+                        console.error("Invalid price for product: " + this.dataset.name);
+                        return;
+                    }
+
+                    let product = {
+                        name: this.dataset.name,
+                        price: price,
+                        image: this.dataset.image
+                    };
+                    addToCart(product);
+                });
+            });
+
+            document.getElementById('searchInput').addEventListener('keyup', function () {
+                let searchTerm = this.value.toLowerCase();
+                let products = document.querySelectorAll('.single_gallery_item');
+                products.forEach(product => {
+                    let productName = product.querySelector('.gallery-content h4').textContent.toLowerCase();
+                    if (productName.includes(searchTerm)) {
+                        $(product).fadeIn();
+                    } else {
+                        $(product).fadeOut();
+                    }
+                });
+                 $('.sonar-portfolio').isotope('layout');
+            });
+
+
+            const paymentModal = document.getElementById('paymentModal');
+            const checkoutButton = document.querySelector('.checkout-button');
+            const closeButton = document.querySelector('.close-button');
+            const paymentForm = document.getElementById('paymentForm');
+            const orderSummaryList = document.querySelector('#orderSummary ul');
+            const orderTotalValueDisplay = document.querySelector('#orderTotalValue');
+
+            checkoutButton.onclick = function () {
+                if (Object.keys(cart).length > 0) {
+                    orderSummaryList.innerHTML = '';
+                    let orderTotal = 0;
+                    for (let productName in cart) {
+                        const product = cart[productName];
+                        const itemTotal = product.price * product.quantity;
+                        orderTotal += itemTotal;
+                        const listItem = document.createElement('li');
+                        listItem.innerHTML = `
+                            <img src="${product.image}" alt="${product.name}" class="product-image-preview">
+                            <div class="product-details">
+                                <div class="product-name">${product.name}</div>
+                                <div class="price-quantity">
+                                    <span>$${product.price.toFixed(2)} x ${product.quantity}</span>
+                                    <span>$${itemTotal.toFixed(2)}</span>
+                                </div>
+                            </div>
+                        `;
+                        orderSummaryList.appendChild(listItem);
+                    }
+                    orderTotalValueDisplay.textContent = orderTotal.toFixed(2);
+                    paymentModal.style.display = "block";
+                } else {
+                    alert("Your cart is empty. Please add items to checkout.");
+                }
+            }
+
+
+            closeButton.onclick = function () {
+                paymentModal.style.display = "none";
+            }
+
+            window.onclick = function (event) {
+                if (event.target == paymentModal) {
+                    paymentModal.style.display = "none";
+                }
+            }
+
+            paymentForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert("Payment Successful!\nThank you for your purchase.");
+                cart = {};
+                updateCart();
+                updateCartButton();
+                paymentModal.style.display = "none";
+                paymentForm.reset();
+            });
+        });
+
+    </script>
+</body>
+
+</html>

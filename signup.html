@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <div class="signup-container">lass="logo">
+      <form class="signup-form" id="signup-form">
+            <h2>Create Account</h2>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+                <span class="error-message" id="username-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-message" id="email-error"></span>
+            </div>
+            <div class="form-group password-container">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <span class="password-toggle" id="password-toggle">️</span>
+                <p class="password-requirements">Password must be at least 8 characters, including letters, numbers, and symbols.</p>
+                <div id="password-strength"></div>
+                <span class="error-message" id="password-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password:</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+                <span class="error-message" id="confirm-password-error"></span>
+            </div>
+            <div class="form-group phone-container">
+                <label for="phone">Mobile Phone:</label>
+                <select id="country-code" name="country-code" required>
+                    <option value="">Select Country Code</option>
+                    <option value="+1">+1 (United States)</option>
+                    <option value="+44">+44 (United Kingdom)</option>
+                    <option value="+963">+963 (Syria)</option>
+                    <option value="+966">+966 (Saudi Arabia)</option>
+                </select>
+                <input type="tel" id="phone" name="phone" required>
+                <span class="error-message" id="phone-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="operator">Operator:</label>
+                <select id="operator" name="operator" required>
+                    <option value="">Select Operator</option>
+                    <option value="syriatel">Syriatel</option>
+                    <option value="mtn">MTN</option>
+                </select>
+                <span class="error-message" id="operator-error"></span>
+            </div>
+            <button type="submit"><a href="login.html">Sign Up</a></button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('signup-form');
+        const usernameInput = document.getElementById('username');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const phoneInput = document.getElementById('phone');
+        const countryCodeSelect = document.getElementById('country-code');
+        const operatorSelect = document.getElementById('operator');
+        const passwordToggle = document.getElementById('password-toggle');
+        const passwordStrength = document.getElementById('password-strength');
+
+        passwordToggle.addEventListener('click', function () {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.textContent = '️‍️';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.textContent = '️';
+            }
+        });
+
+        passwordInput.addEventListener('input', function () {
+            const password = passwordInput.value;
+            let strength = 0;
+
+            if (password.length >= 8) {
+                strength++;
+            }
+
+            if (password.match(/[a-z]+/)) {
+                strength++;
+            }
+
+            if (password.match(/[A-Z]+/)) {
+                strength++;
+            }
+
+            if (password.match(/[0-9]+/)) {
+                strength++;
+            }
+
+            if (password.match(/[^a-zA-Z0-9]+/)) {
+                strength++;
+            }
+
+            displayStrength(strength);
+            checkPasswordMatch();
+        });
+
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+        function checkPasswordMatch() {
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                document.getElementById('confirm-password-error').textContent = 'Passwords do not match';
+            } else {
+                document.getElementById('confirm-password-error').textContent = '';
+            }
+        }
+
+        function displayStrength(strength) {
+            passwordStrength.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const span = document.createElement('span');
+                if (strength > i) {
+                    if (strength <= 2) {
+                        span.className = 'weak';
+                    } else if (strength <= 4) {
+                        span.className = 'medium';
+                    } else {
+                        span.className = 'strong';
+                    }
+                }
+                passwordStrength.appendChild(span);
+            }
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            let isValid = true;
+
+            if (usernameInput.value.trim() === '') {
+                document.getElementById('username-error').textContent = 'Username is required';
+                isValid = false;
+            } else {
+                document.getElementById('username-error').textContent = '';
+            }
+
+            if (emailInput.value.trim() === '') {
+                document.getElementById('email-error').textContent = 'Email is required';
+                isValid = false;
+            } else if (!isValidEmail(emailInput.value)) {
+                document.getElementById('email-error').textContent = 'Invalid email format';
+                isValid = false;
+            } else {
+                document.getElementById('email-error').textContent = '';
+            }
+
+            if (passwordInput.value.trim() === '') {
+                document.getElementById('password-error').textContent = 'Password is required';
+                isValid = false;
+            } else if (passwordInput.value.length < 8) {
+                document.getElementById('password-error').textContent = 'Password must be at least 8 characters';
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                document.getElementById('password-error').textContent = 'Passwords do not match';
+                isValid = false;
+            } else {
+                document.getElementById('password-error').textContent = '';
+            }
+
+            if (confirmPasswordInput.value.trim() === '') {
+                document.getElementById('confirm-password-error').textContent = 'Confirm Password is required';
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                document.getElementById('confirm-password-error').textContent = 'Passwords do not match';
+                isValid = false;
+            } else {
+                document.getElementById('confirm-password-error').textContent = '';
+            }
+
+            if (phoneInput.value.trim() === '') {
+                document.getElementById('phone-error').textContent = 'Phone number is required';
+                isValid = false;
+            } else if (!isValidPhone(phoneInput.value, countryCodeSelect.value)) {
+                document.getElementById('phone-error').textContent = 'Invalid phone number format';
+                isValid = false;
+            } else {
+                document.getElementById('phone-error').textContent = '';
+            }
+
+            if (operatorSelect.value === '') {
+                document.getElementById('operator-error').textContent = 'Please select an operator';
+                isValid = false;
+            } else {
+                document.getElementById('operator-error').textContent = '';
+            }
+
+            if (isValid) {
+                form.submit();
+            }
+        });
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function isValidPhone(phone, countryCode) {
+            if (countryCode === '+1') {
+                const phoneRegex = /^\d{10}$/;
+                return phoneRegex.test(phone);
+            } else if (countryCode === '+44') {
+                const phoneRegex = /^\d{10,11}$/;
+                return phoneRegex.test(phone);
+            } else if (countryCode === '+963') {
+                const phoneRegex = /^9\d{8}$/;
+                return phoneRegex.test(phone);
+            } else if (countryCode === '+966') {
+                const phoneRegex = /^5\d{8}$/;
+                return phoneRegex.test(phone);
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Iphone Market offers original iPhones and accessories in [Your City/Region]. Find the latest models, competitive prices, and expert maintenance services.">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>Iphone Market - Original iPhones, Accessories & Repair Services</title>
+
+    <link rel="icon" href="img/core-img/favicon.ico">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+    <style>
+        #preloader {
+            background-color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sonar-load {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(0, 0, 0, 0.1);
+            border-top: 8px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        body {
+            cursor: none;
+        }
+
+        .custom-cursor-outline {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #007bff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, border-color 0.2s ease-out;
+        }
+
+        .custom-cursor-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #007bff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s ease-out, background-color 0.2s ease-out;
+        }
+
+        .section-padding-80-0 {
+            padding-top: 80px;
+            padding-bottom: 0;
+        }
+        .section-padding-80 {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+        .bg-gray {
+            background-color: #f8f9fa;
+        }
+        .single-product-item {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .single-product-item img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .single-product-item h5 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+        .single-product-item p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .single-product-item .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        .why-choose-us-item {
+            text-align: center;
+            padding: 30px;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .why-choose-us-item i {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .why-choose-us-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .main-navigation {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-navigation li {
+            margin-left: 30px;
+        }
+
+        .main-navigation a {
+            text-decoration: none;
+            color: #0056b3;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .main-navigation a:hover {
+            color: #007bff;
+        }
+
+        .hero-content h2,
+        .hero-content p {
+            color: #ffffff;
+        }
+        .hero-content .sonar-btn.white-btn {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+        .sonar-about-us-area .about-us-content p {
+            color: #333333;
+        }
+        .sonar-about-us-area .about-us-content .section-heading h2 {
+            color: #333333;
+        }
+        .sonar-about-us-area .about-us-content .line {
+            background-color: #007bff;
+        }
+        .sonar-about-us-area.bg-img .backEnd-content h2 {
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="custom-cursor-outline"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div id="preloader">
+        <div class="preload-content">
+            <div id="sonar-load"></div>
+        </div>
+    </div>
+
+    <header class="header-area">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="menu-area d-flex justify-content-between align-items-center">
+                        <div class="logo-area">
+                            <a href="index.html">Iphone Market</a>
+                        </div>
+                        <div class="menu-content-area d-flex align-items-center">
+                            <nav>
+                                <ul class="main-navigation">
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="services.html">Services</a></li>
+                                    <li><a href="Products.html">Products</a></li>
+                                    <li><a href="#latest-products">Featured Products</a></li>
+                                    <li><a href="#why-choose-us">Why Choose Us</a></li>
+                                    <li><a href="#contact">Contact</a></li>
+                                </ul>
+                            </nav>
+
+                            <div class="header-social-area d-flex align-items-center ml-auto">
+                                <a href="https://wa.me/YOURPHONENUMBER" target="_blank" data-toggle="tooltip" data-placement="bottom" title="WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+                                <a href="https://linkedin.com/yourprofile" target="_blank" data-toggle="tooltip" data-placement="bottom" title="Linkedin"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                                <a href="https://instagram.com/yourprofile" target="_blank" data-toggle="tooltip" data-placement="bottom" title="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+                                <a href="https://facebook.com/yourpage" target="_blank" data-toggle="tooltip" data-placement="bottom" title="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                                <a href="https://twitter.com/yourprofile" target="_blank" data-toggle="tooltip" data-placement="bottom" title="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-area d-flex align-items-center">
+        <div class="backEnd-content">
+            <img class="dots" src="img/core-img/dots.png" alt="Decorative dots graphic">
+        </div>
+        <div class="hero-thumbnail aboutUs equalize bg-img" style="background-image: url(img/bg-img/about.jpg);"></div>
+        <div class="hero-content aboutUs equalize">
+            <div class="container-fluid h-100">
+                <div class="row h-100 align-items-center justify-content-center">
+                    <div class="col-12 col-md-10">
+                        <div class="line"></div>
+                        <h2 class="wow fadeInDown" data-wow-delay="0.3s">Welcome to Iphone Market.</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.5s">We are a specialized store in selling original iPhones and all their accessories. We strive to provide the latest iPhone models at competitive prices, with guaranteed quality and authenticity. In addition, we offer a wide range of diverse accessories, from cases and chargers to headphones and more, to meet all your needs.</p>
+                        <a href="#contact" class="btn sonar-btn white-btn wow fadeInUp" data-wow-delay="0.7s">Contact Us Now!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="latest-products" class="latest-products-area section-padding-80-0 bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-heading text-center wow fadeInUp" data-wow-delay="100ms">
+                        <div class="line"></div>
+                        <h2>Our Latest iPhones</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="single-product-item wow fadeInUp" data-wow-delay="300ms">
+                        <h5>iPhone 15 Pro Max</h5>
+                        <p>Experience the future with the most advanced iPhone yet.</p>
+                        <span class="price">$1199</span>
+                        <a href="Products.html" class="btn sonar-btn black-btn">View Details</a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="single-product-item wow fadeInUp" data-wow-delay="500ms">
+                        <h5>iPhone 15</h5>
+                        <p>Powerful features for everyday life, in a stunning design.</p>
+                        <span class="price">$799</span>
+                        <a href="Products.html" class="btn sonar-btn black-btn">View Details</a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="single-product-item wow fadeInUp" data-wow-delay="700ms">
+                        <h5>iPhone SE</h5>
+                        <p>Affordable power, iconic design.</p>
+                        <span class="price">$429</span>
+                        <a href="Products.html" class="btn sonar-btn black-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sonar-about-us-area bg-img" style="background-image: url(img/bg-img/about2.jpg);">
+        <div class="backEnd-content">
+            <h2>Iphone</h2>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 col-md-10 col-lg-7">
+                    <div class="about-us-content bg-white">
+                        <div class="section-heading text-left wow fadeInUp" data-wow-delay="300ms">
+                            <div class="line"></div>
+                            <h2>Iphone Market Qualities</h2>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay="600ms">Your destination to get the original iPhone, a wide range, competitive prices, excellent service and guaranteed quality within the following criteria.</p>
+                        <div class="services-progress-bar mt-50 wow fadeInUp" data-wow-delay="900ms">
+                            <div class="single_progress_bar">
+                                <div id="bar1" class="barfiller">
+                                    <div class="tipWrap">
+                                        <span></span>
+                                    </div>
+                                    <span class="fill" data-percentage="80"></span>
+                                </div>
+                                <p>Maintenance</p>
+                            </div>
+                            <div class="single_progress_bar">
+                                <div id="bar2" class="barfiller">
+                                    <div class="tipWrap">
+                                        <span></span>
+                                    </div>
+                                    <span class="fill" data-percentage="90"></span>
+                                </div>
+                                <p>Offers</p>
+                            </div>
+                            <div class="single_progress_bar">
+                                <div id="bar3" class="barfiller">
+                                    <div class="tipWrap">
+                                        <span></span>
+                                    </div>
+                                    <span class="fill" data-percentage="100"></span>
+                                </div>
+                                <p>Services</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sonar-about-us-area second-part bg-img" style="background-image: url(img/bg-img/about3.jpg);">
+        <div class="backEnd-content">
+            <h2>Market</h2>
+        </div>
+        <div class="container-fluid">
+            <div class="row justify-content-end">
+                <div class="col-12 col-md-10 col-lg-7">
+                    <div class="about-us-content bg-white">
+                        <div class="section-heading text-left wow fadeInUp" data-wow-delay="300ms">
+                            <div class="line"></div>
+                        </div>
+                        <p class="wow fadeInUp" data-wow-delay="600ms">
+                            With each new release, iPhone sales continue to rise, reflecting the significant advancements in the device's specifications, which are now among the best in the world. Apple continuously focuses on improving the performance of its cameras, processor, battery, display, and more, offering you an unparalleled experience.
+                            We bring you the latest Apple products, ensuring top-notch quality and cutting-edge technology. Discover the iPhone equipped with a camera boasting 90% clarity, a powerful processor delivering 65% enhanced performance, and a battery that lasts longer with a notable increase of 25%.
+                        </p>
+                        <div class="row mt-100 text-center wow fadeInUp" data-wow-delay="900ms">
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <div class="single-pie-bar" data-percent="90">
+                                    <canvas class="bar-circle" width="100" height="100"></canvas>
+                                    <p>Camera</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <div class="single-pie-bar" data-percent="65">
+                                    <canvas class="bar-circle" width="100" height="100"></canvas>
+                                    <p>Processor</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <div class="single-pie-bar" data-percent="25">
+                                    <canvas class="bar-circle" width="100" height="100"></canvas>
+                                    <p>Battery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="why-choose-us" class="why-choose-us-area section-padding-80 bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-heading text-center wow fadeInUp" data-wow-delay="100ms">
+                        <div class="line"></div>
+                        <h2>Why Choose Iphone Market?</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="why-choose-us-item wow fadeInUp" data-wow-delay="300ms">
+                        <i class="fa fa-apple" aria-hidden="true"></i>
+                        <h4>Original Products</h4>
+                        <p>We guarantee 100% original Apple products, ensuring quality and authenticity.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="why-choose-us-item wow fadeInUp" data-wow-delay="500ms">
+                        <i class="fa fa-usd" aria-hidden="true"></i>
+                        <h4>Competitive Prices</h4>
+                        <p>Get the best value for your money with our competitive pricing and regular offers.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="why-choose-us-item wow fadeInUp" data-wow-delay="700ms">
+                        <i class="fa fa-wrench" aria-hidden="true"></i>
+                        <h4>Expert Maintenance</h4>
+                        <p>Our certified technicians provide reliable repair and maintenance services for all iPhones.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="why-choose-us-item wow fadeInUp" data-wow-delay="300ms">
+                        <i class="fa fa-truck" aria-hidden="true"></i>
+                        <h4>Fast & Secure Delivery</h4>
+                        <p>Enjoy quick and safe delivery right to your doorstep, wherever you are.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="why-choose-us-item wow fadeInUp" data-wow-delay="500ms">
+                        <i class="fa fa-headphones" aria-hidden="true"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Our dedicated support team is always ready to assist you with any inquiries or issues.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="why-choose-us-item wow fadeInUp" data-wow-delay="700ms">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <h4>Customer Satisfaction</h4>
+                        <p>Your satisfaction is our top priority. We strive for excellence in every interaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-area section-padding-80-0">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-heading text-center wow fadeInUp" data-wow-delay="100ms">
+                        <div class="line"></div>
+                        <h2>Get In Touch</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="contact-form-area text-center mb-80 wow fadeInUp" data-wow-delay="300ms">
+                        <p>Feel free to reach out to us with any questions or inquiries about our products.</p>
+                        <p><strong>Email:</strong> iphonemarket@gmail.com</p>
+                        <p><strong>Phone:</strong> +963 953 653 640</p>
+                        <address>
+                            <strong>Address:</strong> Al-Shaalan, Damascus, Syria
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-area">
+        <div class="backEnd-content">
+            <img class="dots" src="img/core-img/dots.png" alt="Decorative dots graphic">
+        </div>
+    </footer>
+
+    <script src="js/jquery/jquery-2.2.4.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/active.js"></script>
+    <script src="js/wow.min.js"></script>
+
+    <script>
+        new WOW().init();
+
+        $(document).ready(function() {
+            if ($('#preloader').length) {
+                $('#preloader').fadeOut('slow', function() {
+                    $(this).remove();
+                });
+            }
+
+            const cursorOutline = $('.custom-cursor-outline');
+            const cursorDot = $('.custom-cursor-dot');
+
+            $(document).on('mousemove', function(e) {
+                cursorOutline.css({
+                    left: e.clientX,
+                    top: e.clientY,
+                    display: 'block'
+                });
+                cursorDot.css({
+                    left: e.clientX,
+                    top: e.clientY,
+                    display: 'block'
+                });
+            });
+
+            $('body').on('mouseleave', function() {
+                cursorOutline.hide();
+                cursorDot.hide();
+            });
+
+            $('a, button, .nav-link, .btn, .single-product-item').on('mouseenter', function() {
+                cursorOutline.css({
+                    'transform': 'translate(-50%, -50%) scale(1.5)',
+                    'border-color': '#ff0000'
+                });
+                cursorDot.css({
+                    'transform': 'translate(-50%, -50%) scale(0)',
+                    'background-color': '#ff0000'
+                });
+            }).on('mouseleave', function() {
+                cursorOutline.css({
+                    'transform': 'translate(-50%, -50%) scale(1)',
+                    'border-color': '#007bff'
+                });
+                cursorDot.css({
+                    'transform': 'translate(-50%, -50%) scale(1)',
+                    'background-color': '#007bff'
+                });
+            });
+
+            $('#bar1').barfiller();
+            $('#bar2').barfiller();
+            $('#bar3').barfiller();
+
+            $('.bar-circle').circleProgress({
+                fill: {
+                    gradient: ["#007bff", "#00aaff"]
+                },
+                lineCap: 'round'
+            });
+        });
+    </script>
+</body>
+</html>
